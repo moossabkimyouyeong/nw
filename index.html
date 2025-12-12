@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>임종혁 소개</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: "Comic Sans MS", Arial, sans-serif;
+  background: black;
+  color: white;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* ===== E 배경 ===== */
+#e-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+}
+
+.e {
+  position: absolute;
+  color: rgba(0,255,255,0.5);
+  font-weight: bold;
+  text-shadow: 0 0 15px cyan;
+  animation-name: fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes fall {
+  from { transform: translateY(-120px); }
+  to   { transform: translateY(120vh); }
+}
+
+/* ===== 메인 ===== */
+header {
+  padding: 70px 20px;
+  background: radial-gradient(circle, #ff00cc, #333399);
+  box-shadow: 0 0 50px magenta;
+}
+
+h1 {
+  font-size: 54px;
+  text-shadow: 0 0 25px magenta;
+}
+
+.section {
+  padding: 50px 20px;
+}
+
+.card {
+  background: rgba(255,255,255,0.12);
+  padding: 30px;
+  border-radius: 25px;
+  max-width: 650px;
+  margin: 30px auto;
+  box-shadow: 0 0 35px magenta;
+}
+
+.img-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+  gap: 25px;
+  max-width: 1100px;
+  margin: 40px auto;
+}
+
+.img-grid img {
+  width: 100%;
+  border-radius: 20px;
+  box-shadow: 0 0 30px cyan;
+  transition: transform .25s;
+}
+
+.img-grid img:hover {
+  transform: scale(1.25) rotate(4deg);
+}
+
+footer {
+  padding: 30px;
+  color: #aaa;
+  font-size: 14px;
+}
+
+/* iframe 완전 숨김 */
+#bg-audio {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- E 배경 -->
+<div id="e-bg"></div>
+
+<!-- 자동 재생용 iframe (영상/오디오) -->
+<iframe
+  id="bg-audio"
+  src="https://screenapp.io/app/v/zr-OHNZ9jY?autoplay=1&loop=1&mute=0"
+  allow="autoplay">
+</iframe>
+
+<header>
+  <h1>임종혁</h1>
+  <p>12살 · 코딩 · 게임 · 만들기</p>
+</header>
+
+<div class="section">
+  <div class="card">
+    <p>
+      안녕하세요.<br>
+      제 이름은 <b>임종혁</b>입니다.<br>
+      코딩과 게임을 만드는 것을 좋아합니다.<br>
+      직접 만들면서 배우는 것을 중요하게 생각합니다.
+    </p>
+  </div>
+</div>
+
+<div class="section">
+  <h2>이미지</h2>
+  <div class="img-grid">
+    <img src="https://ibb.co/0Vpq90bg">
+    <img src="https://ibb.co/VpxvqsZS">
+    <img src="https://ibb.co/kV6LSSsh">
+    <img src="https://ibb.co/4RX12tWw">
+    <img src="https://ibb.co/3ygnLPCx">
+  </div>
+</div>
+
+<footer>
+  © 임종혁
+</footer>
+
+<script>
+const bg = document.getElementById("e-bg");
+const COUNT = 220; // 많음 = 더 미침
+
+for (let i = 0; i < COUNT; i++) {
+  const e = document.createElement("div");
+  e.className = "e";
+  e.textContent = "E";
+  e.style.left = Math.random() * 100 + "vw";
+  e.style.fontSize = (16 + Math.random() * 36) + "px";
+  e.style.animationDuration = (0.6 + Math.random() * 0.9) + "s"; // 겁나 빠름
+  e.style.animationDelay = Math.random() * 1 + "s";
+  bg.appendChild(e);
+}
+</script>
+
+</body>
+</html>
